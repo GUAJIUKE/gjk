@@ -34,6 +34,7 @@ function localize(code) {
     else el.textContent = english ? el.dataset.en : zh;
   }
   updateSound();
+  document.dispatchEvent(new Event('languagechange'));
 }
 let preferred;
 try { preferred = localStorage.getItem('gjk-language'); } catch {}
@@ -48,12 +49,12 @@ function markSection() {
   const line = document.querySelector('header').offsetHeight + 16;
   const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 3;
   const logTop = $('log').getBoundingClientRect().top;
-  const current = atBottom && location.hash === '#log' && logTop >= line - 20 ? '#log'
+  const current = atBottom && location.hash === '#log' && logTop >= -3 ? '#log'
     : atBottom || $('about').getBoundingClientRect().top <= line ? '#about'
     : logTop <= line ? '#log' : '#game';
   links.forEach(a => {
-    if (a.hash === current) a.setAttribute('aria-current','location');
-    else a.removeAttribute('aria-current');
+    if (a.hash === current && !a.hasAttribute('aria-current')) a.setAttribute('aria-current','location');
+    if (a.hash !== current && a.hasAttribute('aria-current')) a.removeAttribute('aria-current');
   });
 }
 window.addEventListener('scroll',markSection,{passive:true});
@@ -79,7 +80,7 @@ function showSlide(n) {
   const slide = slides[index];
   frame.alt = $('caption').textContent = slide[english ? 2 : 1];
   frame.src = 'assets/' + slide[0] + '.webp';
-  $('counter').textContent = String(index + 1).padStart(2,'0') + ' / 05';
+  $('counter').textContent = String(index + 1).padStart(2,'0') + ' / ' + String(slides.length).padStart(2,'0');
 }
 function openViewer(video) {
   trailer.hidden = !video;
@@ -118,11 +119,3 @@ frame.addEventListener('touchend', ev => {
   const delta = ev.changedTouches[0].clientX - startX;
   if (Math.abs(delta) > 48) showSlide(index + (delta < 0 ? 1 : -1));
 },{passive:true});
-if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  const rain = document.querySelector('.rain');
-  for (let i = 0; i < 58; i++) {
-    const drop = document.createElement('i');
-    drop.style.cssText = 'width:1px;height:'+(6 + Math.random()*18)+'px;left:'+(Math.random()*100)+'%;opacity:'+(0.3+Math.random()*0.7)+';animation-duration:'+(0.78+Math.random()*0.6)+'s;animation-delay:-'+(Math.random()*3)+'s';
-    rain.append(drop);
-  }
-}

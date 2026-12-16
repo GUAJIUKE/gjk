@@ -13,8 +13,10 @@
   <meta property="og:image" content="https://guajiuke.github.io/gjk/assets/menu.webp">
   <link rel="icon" type="image/png" href="assets/icon.png">
   <link rel="preload" href="assets/night.webp" as="image">
-  <link rel="stylesheet" href="site.css">
-  <script src="site.js" defer></script>
+  <link rel="preload" href="assets/arcade.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="site.css?v=2">
+  <script src="site.js?v=2" defer></script>
+  <script src="arcade.js?v=2" defer></script>
 </head>
 <body>
   <header id="top">
@@ -33,13 +35,22 @@
   </header>
   <main>
     <section id="game" aria-labelledby="title">
-      <div class="scene" aria-hidden="true"><div class="rain"></div></div>
+      <div class="scene">
+        <div class="machine">
+          <canvas id="lights" width="836" height="471" aria-hidden="true"></canvas>
+          <canvas id="coins" width="836" height="471" aria-hidden="true"></canvas>
+          <button id="slot" aria-label="投下一枚硬币" data-label="Insert a coin">
+            <span class="readout" aria-hidden="true"><i></i><b>INSERT COIN</b><i></i></span>
+          </button>
+          <span id="score" class="sr" role="status"></span>
+        </div>
+      </div>
       <div class="intro">
         <h1 id="title"><img src="assets/logotype.webp" width="1280" height="493" alt="吞币巷 COINMAW" fetchpriority="high"></h1>
         <p class="pitch"><span data-en="A dark pixel-art coin pusher roguelike.">一款暗黑像素风的推币机肉鸽游戏。</span><br><span data-en="Drop coins, tune your machine and settle nine debts.">投下硬币，改装机台，结清九笔旧账。</span></p>
         <div class="actions">
           <button class="cut primary" id="play" aria-haspopup="dialog">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M4 2.9a1.1 1.1 0 0 1 1.65-.95l15.7 9.1a1.1 1.1 0 0 1 0 1.9l-15.7 9.1A1.1 1.1 0 0 1 4 21.1Z"/></svg>
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" stroke="none" d="M3 1h2v1h2v2h3v2h3v1h2v2h-2v1h-3v2H7v2H5v1H3Z"/></svg>
             <span data-en="Watch gameplay">观看实机演示</span>
           </button>
           <button class="cut" id="shots" aria-haspopup="dialog">
@@ -49,12 +60,18 @@
         </div>
       </div>
       <audio preload="none" loop id="music" src="assets/afterhours.mp3"></audio>
-      <button id="sound" class="cut" aria-pressed="false">
+      <div class="options">
+      <button id="sound" aria-pressed="false">
         <svg viewBox="0 0 28 22" aria-hidden="true"><path d="M2 9v4"/><path d="M7 5v12"/><path d="M12 1v20"/><path d="M17 5v12"/><path d="M22 7v8"/><path d="M27 10v2"/></svg>
         <span>音效关</span>
       </button>
+      <button id="motion" aria-label="页面动效" data-label="Page motion" aria-pressed="true">
+        <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 3h14v11H2zM6 17h6"/><path d="M5.5 6v5m3.5-5v5m3.5-5v5" class="scan"/></svg>
+        <span>动效开</span>
+      </button>
+      </div>
       <a class="down" href="#log" aria-label="下滑查看开发日志" data-label="Scroll to the devlog">
-        <svg viewBox="0 0 28 28" aria-hidden="true"><path d="m4 5 10 10L24 5M4 15l10 10 10-10"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h3v3h3v3h6V7h3V4h3M3 12h3v3h3v3h6v-3h3v-3h3"/></svg>
       </a>
     </section>
     <section id="log">
