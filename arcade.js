@@ -4,30 +4,12 @@
   const scene = document.querySelector('.scene');
   const canvas = document.getElementById('lights');
   const ctx = canvas.getContext('2d');
-  const coins = document.getElementById('coins').getContext('2d');
-  const slot = document.getElementById('slot');
-  const readout = slot.querySelector('b');
   const toggle = document.getElementById('motion');
   const dialog = document.getElementById('viewer');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const isEnglish = () => document.documentElement.lang === 'en';
   let visible = false, enabled = !reduce.matches, raf = 0, lastDraw = 0, clock = 0;
-  let credits = 0, resetText, lastInsert = -1000;
-  const coin = new Image();
-  coin.src = 'assets/coin.png';
-  const sfx = ['insert','coin'].map(name => {
-    const sound = new Audio();
-    sound.preload = 'none';
-    sound.src = 'assets/' + name + '.mp3';
-    sound.volume = .4;
-    return sound;
-  });
-  function playFx(n) {
-    if (!visible || dialog.open || document.getElementById('music').paused) return;
-    const sound = sfx[n];
-    sound.currentTime = 0;
-    sound.play().catch(()=>{});
-  }
+  const trial = document.getElementById("trial");
   function reflectSetting() {
     document.documentElement.dataset.motion = enabled ? 'on' : 'off';
     toggle.setAttribute('aria-pressed',String(enabled));
@@ -35,7 +17,7 @@
       (enabled ? 'Motion on' : 'Motion off') : (enabled ? '动效开' : '动效关');
   }
   function sync() {
-    const run = enabled && visible && !document.hidden && !dialog.open && ctx && coins;
+    const run = enabled && visible && !document.hidden && !dialog.open && !trial.open && ctx;
     if (run && !raf) {
       lastDraw = performance.now() - 50;
       raf = requestAnimationFrame(tick);
@@ -44,10 +26,7 @@
       raf = 0;
     }
     if (!enabled && ctx) {
-      drops.length = 0;
-      sparks.length = 0;
       ctx.clearRect(0,0,canvas.width,canvas.height);
-      coins?.clearRect(0,0,canvas.width,canvas.height);
     }
   }
   try {
@@ -72,9 +51,8 @@
     visible = entries[0].isIntersecting;
     sync();
   }).observe(scene);
+  new MutationObserver(sync).observe(trial,{attributes:true,attributeFilter:['open']});
   reflectSetting();
-
-  const drops = [], sparks = [];
   const random = (low,high) => low + Math.random() * (high-low);
   const streaks = Array.from({length:112}, () => ({
     x:random(275,504), start:random(0,490), speed:random(214,455),
@@ -176,74 +154,6 @@
     ctx.globalCompositeOperation='source-over';
   }
 
-  // The slot takes one coin per press. Every third coin lights all five lamps.
-  slot.addEventListener('click',()=>{
-    const now = performance.now();
-    if (now - lastInsert < 240) return;
-    lastInsert = now;
-    const bonus = (++credits % 3 === 0);
-    readout.textContent = 'CREDIT ' + String(credits).padStart(2,'0');
-    document.getElementById('score').textContent = isEnglish() ? 'Coins: '+credits : '投币 '+credits;
-    clearTimeout(resetText);
-    resetText = setTimeout(()=>{readout.textContent='INSERT COIN';},1600);
-    playFx(0);
-    if (!enabled) return;
-    const lane = [658,603,699][credits%3];
-    drops.push({start:clock,x:lane,side:lane>650 ? -1 : 1,end:round(random(201,216)),bonus,hit:false});
-  });
-  function impact(c) {
-    c.hit=true;
-    playFx(1);
-    for(let i=0;i<(c.bonus?38:16);i++){
-      const angle=random(-2.95,-.18),speed=random(34,116);
-      sparks.push({start:clock,x:c.x,y:c.end,vx:Math.cos(angle)*speed,vy:Math.sin(angle)*speed,life:random(.22,.58)});
-    }
-  }
-  function playCoins(t) {
-    const ctx = coins;
-    ctx.clearRect(0,0,836,471);
-    for(let k=drops.length-1;k>=0;k--){
-      const c=drops[k], age=t-c.start, bounce=age-.48;
-      if (age>1.55) {drops.splice(k,1);continue;}
-      const x=round(c.x + c.side*(age-.48)*34);
-      if (bounce>=0 && !c.hit) impact(c);
-      if (age<.94 && coin.naturalWidth) {
-        const y = age<.48 ? c.end-82+82*(age/.48)**2
-          : c.end - Math.max(0,218*bounce-570*bounce*bounce);
-        const w = round(4+15*Math.abs(Math.cos(age*12)));
-        ctx.imageSmoothingEnabled=false;
-        ctx.globalAlpha=Math.min(1,(.94-age)*9);
-        ctx.drawImage(coin,x-round(w/2),round(y)-10,w,19);
-        ctx.globalAlpha=1;
-      }
-      if (bounce<0) continue;
-      ctx.globalCompositeOperation='lighter';
-      halo(c.x,c.end,46,'#ffb227',Math.max(0,1-bounce*3));
-      if (c.bonus) {
-        for (const [i,[lx,ly]] of lamps.entries()) {
-          const power=Math.max(0,1-Math.abs(bounce-i*.075-.1)*3);
-          halo(lx,ly,42,'#ff9c06',power);
-        }
-      }
-      ctx.globalCompositeOperation='source-over';
-      ctx.globalAlpha=Math.min(1,Math.max(0, (1.04-bounce)*5));
-      ctx.font='12px "GJK Arcade", monospace';
-      ctx.textAlign='center';
-      const txt=c.bonus?'+300':'+100',y=round(c.end-20-bounce*34);
-      ctx.lineWidth=2;ctx.strokeStyle='#411201';ctx.strokeText(txt,c.x,y);
-      ctx.fillStyle=c.bonus?'#fff4a2':'white';ctx.fillText(txt,c.x,y);
-      ctx.globalAlpha=1;
-    }
-    for (let k=sparks.length-1;k>=0;k--){
-      const s=sparks[k],a=t-s.start;
-      if(a>s.life){sparks.splice(k,1);continue;}
-      const x=round(s.x+s.vx*a), y=round(s.y+s.vy*a+99*a*a);
-      ctx.globalAlpha=1-(a/s.life)**3;
-      ctx.fillStyle=k%2?'#ffef6b':'#fff8d8';
-      ctx.fillRect(x,y,2,k%3?2:1);
-    }
-    ctx.globalAlpha=1;
-  }
   function tick(now) {
     raf = requestAnimationFrame(tick);
     const elapsed=now-lastDraw;
@@ -253,6 +163,5 @@
     ctx.clearRect(0,0,836,471);
     rainfall(clock);
     lighting(clock);
-    if(drops.length || sparks.length) playCoins(clock);
   }
 })();

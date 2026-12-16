@@ -96,7 +96,7 @@ function openViewer(video) {
   if (video) trailer.play().catch(() => {});
 }
 $('play').onclick = () => openViewer(true);
-$('shots').onclick = () => openViewer(false);
+$('shots').onclick = $('guideShot').onclick = () => openViewer(false);
 $('close').onclick = () => viewer.close();
 viewer.addEventListener('close', () => {
   if (!trailer.hidden) { trailer.pause(); resumeMusic(); }

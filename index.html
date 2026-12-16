@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#060608">
   <title>GJK 游戏工坊 | 吞币巷 COINMAW</title>
-  <meta name="description" content="GJK 独立游戏官网。走进《吞币巷》，在雨夜的街机厅里投下硬币，改装机台，结清九笔旧账。观看实机演示、浏览截图与开发日志。">
+  <meta name="description" content="GJK 独立游戏官网。走进《吞币巷》，在雨夜的街机厅里投下硬币，改装机台，结清九笔旧账。在线试玩街机版，查看玩法、实机演示与开发日志。">
   <meta property="og:title" content="GJK 游戏工坊 | 吞币巷 COINMAW">
   <meta property="og:type" content="website">
   <meta property="og:description" content="一款暗黑像素风的推币机肉鸽游戏。投下硬币，改装机台，结清九笔旧账。">
@@ -13,10 +13,15 @@
   <meta property="og:image" content="https://guajiuke.github.io/gjk/assets/menu.webp">
   <link rel="icon" type="image/png" href="assets/icon.png">
   <link rel="preload" href="assets/night.webp" as="image">
-  <link rel="preload" href="assets/arcade.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="site.css?v=2">
-  <script src="site.js?v=2" defer></script>
-  <script src="arcade.js?v=2" defer></script>
+  <link rel="preload" href="assets/arcade.woff2?v=3" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="site.css?v=3">
+  <link rel="stylesheet" href="trial.css?v=3">
+  <script src="site.js?v=3" defer></script>
+  <script src="pusher.js?v=3" defer></script>
+  <script src="round.js?v=3" defer></script>
+  <script src="tray.js?v=3" defer></script>
+  <script src="trial.js?v=3" defer></script>
+  <script src="arcade.js?v=3" defer></script>
 </head>
 <body>
   <header id="top">
@@ -38,24 +43,26 @@
       <div class="scene">
         <div class="machine">
           <canvas id="lights" width="836" height="471" aria-hidden="true"></canvas>
-          <canvas id="coins" width="836" height="471" aria-hidden="true"></canvas>
-          <button id="slot" aria-label="投下一枚硬币" data-label="Insert a coin">
+          <button id="slot" aria-haspopup="dialog" aria-label="投币试玩吞币巷" data-label="Insert coin to play COINMAW">
             <span class="readout" aria-hidden="true"><i></i><b>INSERT COIN</b><i></i></span>
           </button>
-          <span id="score" class="sr" role="status"></span>
         </div>
       </div>
       <div class="intro">
         <h1 id="title"><img src="assets/logotype.webp" width="1280" height="493" alt="吞币巷 COINMAW" fetchpriority="high"></h1>
         <p class="pitch"><span data-en="A dark pixel-art coin pusher roguelike.">一款暗黑像素风的推币机肉鸽游戏。</span><br><span data-en="Drop coins, tune your machine and settle nine debts.">投下硬币，改装机台，结清九笔旧账。</span></p>
         <div class="actions">
-          <button class="cut primary" id="play" aria-haspopup="dialog">
-            <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" stroke="none" d="M3 1h2v1h2v2h3v2h3v1h2v2h-2v1h-3v2H7v2H5v1H3Z"/></svg>
-            <span data-en="Watch gameplay">观看实机演示</span>
+          <button class="cut primary" id="try" aria-haspopup="dialog">
+            <svg viewBox="0 0 24 18" aria-hidden="true"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M4 1h16v2h2v4h1v9h-5v-2h-2v-2H8v2H6v2H1V7h1V3h2ZM6 4v2H4v2h2v2h2V8h2V6H8V4Zm9 3v2h2V7Zm3-3v2h2V4Z"/></svg>
+            <span data-en="Play now">在线试玩</span>
           </button>
-          <button class="cut" id="shots" aria-haspopup="dialog">
+          <button class="cut" id="play" aria-haspopup="dialog">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" stroke="none" d="M3 1h2v1h2v2h3v2h3v1h2v2h-2v1h-3v2H7v2H5v1H3Z"/></svg>
+            <span data-en="Gameplay">实机演示</span>
+          </button>
+          <button class="screens" id="shots" aria-haspopup="dialog">
             <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="3" width="21" height="18" rx="1.1"/><circle cx="7" cy="8.7" r="1.4" fill="currentColor" stroke="none"/><path d="m2 18 5-5 3 3 5.5-6 7 7"/></svg>
-            <span data-en="Screenshots">游戏截图</span>
+            <span data-en="Gallery">截图</span>
           </button>
         </div>
       </div>
@@ -70,9 +77,25 @@
         <span>动效开</span>
       </button>
       </div>
-      <a class="down" href="#log" aria-label="下滑查看开发日志" data-label="Scroll to the devlog">
+      <a class="down" href="#guide" aria-label="查看推币入门" data-label="How to play">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h3v3h3v3h6V7h3V4h3M3 12h3v3h3v3h6v-3h3v-3h3"/></svg>
       </a>
+    </section>
+    <section id="guide" aria-labelledby="guideTitle">
+      <div class="primer">
+        <h2 id="guideTitle" data-en="How to play">推币入门</h2>
+        <p data-en="Nine machines. Nine debts. Between machines, upgrade your pusher or trade a copper for a special coin.">九台推币机，九笔越滚越大的旧账。每过一关，都能改装机台，或把手里的铜币换成特殊币。</p>
+        <dl>
+          <div><dt data-en="Aim">选落点</dt><dd data-en="Aim for a crowded edge. The plate in your lane pushes farther. Only coins that fall through the front exits score.">看哪边的币快掉了，就投哪边。那一路的推板会推得更远，币从正面落袋才得分。</dd></div>
+          <div><dt data-en="Bank">攒连落</dt><dd data-en="Lock one exit to save coins. Open it with your next drop to combine payouts.">扣住一个出口攒币，等下一波快掉下来时开闸。同一拍落袋越多，倍率越高。</dd></div>
+          <div><dt data-en="Light up">点龙灯</dt><dd data-en="Score through all three exits. Your next coin fires a second push across the whole tray.">左、中、右各入账一次。三灯齐亮，下一枚就能让整排推板再推一次。</dd></div>
+        </dl>
+      </div>
+      <figure><button id="guideShot" aria-label="放大龙推实机截图" data-label="View Dragon Push screenshot" aria-haspopup="dialog">
+        <img src="assets/dragon.webp" alt="吞币巷龙推八连落" width="1280" height="720" loading="lazy">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
+        <figcaption><span data-en="COINMAW · Dragon Push">《吞币巷》实机 · 龙推</span><button id="guidePlay" aria-haspopup="dialog"><span data-en="Try 18 coins">试玩一局 · 18 枚币</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button></figcaption>
+      </figure>
     </section>
     <section id="log">
       <h2 data-en="Devlog">开发日志</h2>
@@ -116,6 +139,58 @@
         <button id="prev" aria-label="上一张" data-label="Previous screenshot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3 6 12l9 9"/></svg></button>
         <div aria-live="polite"><b id="counter"></b><span id="caption"></span></div>
         <button id="next" aria-label="下一张" data-label="Next screenshot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 3 9 9-9 9"/></svg></button>
+      </div>
+    </div>
+  </dialog>
+  <dialog id="trial" aria-labelledby="trialTitle">
+    <div class="panel-top">
+      <h2 id="trialTitle" data-en="COINMAW · Arcade">吞币巷 · 街机试玩</h2>
+      <button id="trialAudio" aria-pressed="false" aria-label="试玩音效" data-label="Game sound">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M2 9h4l6-5v16l-6-5H2z" fill="currentColor" stroke="none"/>
+          <path class="quiet" d="m16 9 6 6m0-6-6 6"/><path class="loud" d="M16 8q4 4 0 8m3-11q7 7 0 14"/>
+        </svg>
+      </button>
+      <button id="rules" aria-expanded="false" aria-controls="helpSheet"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9 9a3 3 0 1 1 4.5 2.6q-1.5.7-1.5 2.4m0 3v.1"/></svg><span data-en="Rules">玩法</span></button>
+      <button id="trialClose" aria-label="关闭试玩" data-label="Close game"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
+    </div>
+    <div class="meter">
+      <div><span data-en="Coins">剩余币</span><b id="bank">18</b></div>
+      <div><span data-en="Score">得分</span><b id="points">0000</b></div>
+      <div><span data-en="Goal">目标</span><b id="target">580</b></div>
+    </div>
+    <div class="housing">
+      <div class="crown" aria-hidden="true"></div>
+      <button id="surface" aria-label="点击币盘选择落点投币，键盘左右键瞄准，空格投币" data-label="Tap the tray to drop a coin, or aim with arrow keys and press Space" autofocus>
+        <canvas id="tray" width="768" height="420" aria-hidden="true"></canvas>
+      </button>
+      <div class="gates">
+          <button class="gate" data-lane="0" aria-pressed="false"><i aria-hidden="true"></i><span>左 · 扣闸</span><small></small></button>
+          <button class="gate" data-lane="1" aria-pressed="false"><i aria-hidden="true"></i><span>中 · 扣闸</span><small></small></button>
+          <button class="gate" data-lane="2" aria-pressed="false"><i aria-hidden="true"></i><span>右 · 扣闸</span><small></small></button>
+      </div>
+      <div class="notice"><span id="tip"></span><span id="locks"></span></div>
+      <div id="combo" aria-hidden="true" hidden></div>
+    </div>
+    <div class="sr" id="broadcast" role="status" aria-live="polite"></div>
+    <div class="sheet" id="helpSheet" hidden>
+      <div class="receipt">
+        <h3 data-en="18 coins · Reach 580">18 枚币，挑战 580 分</h3>
+        <p data-en="Tap the tray to aim and drop. Only front exits score. Avoid the side gutters.">点币盘选落点。正面落袋得分，滑进侧沟不计分。</p>
+        <div class="denoms"><span><i></i><em data-en="Copper">铜币</em> 10</span><span><i></i><em data-en="Silver">银币</em> 30</span><span><i></i><em data-en="Gold">金币</em> 100</span></div>
+        <p><b data-en="Combo">连落</b><span data-en="Pay out 3 / 5 / 8 / 12 coins in a turn for ×2 / ×3 / ×5 / ×8. Each extra exit adds 1 to the multiplier.">一投落袋 3、5、8、12 枚，分别计 2、3、5、8 倍。每多一个出口得分，倍率再加 1。</span></p>
+        <p><b data-en="Gate">扣闸</b><span data-en="Two locks per game. Tap an exit to hold up to 3 coins. Extras spill. Tap again to release on the next drop. The last drop opens it automatically.">每局可扣闸 2 次。点出口存币，最多存 3 枚，多的会漏掉。再点一次，下一投一起结算。最后一投自动开闸。</span></p>
+        <p><b data-en="Dragon">龙推</b><span data-en="Score through all three exits to light them. The next drop pushes twice, then resets the lights.">三个出口各得分一次，下一投全台连推两次，龙灯随之熄灭。</span></p>
+        <p class="keys" data-en="← → Aim · Space Drop · Q W E Gates">← → 瞄准　空格投币　Q W E 控制三道闸</p>
+        <button class="cut primary" id="returnGame" data-en="Back to game">返回机台</button>
+      </div>
+    </div>
+    <div class="sheet" id="roundOver" hidden>
+      <div class="receipt result">
+        <h3 id="resultHead"></h3>
+        <strong id="resultValue"></strong>
+        <p id="resultSummary"></p><p id="highScore"></p>
+        <div><button class="cut primary" id="replay" data-en="Play again">再来一局</button><button id="leave" data-en="Exit">离开机台</button></div>
       </div>
     </div>
   </dialog>
