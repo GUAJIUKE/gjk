@@ -14,6 +14,14 @@
   const bestKey = 'gjk-coinmaw-18-best';
   try { best = Number(localStorage.getItem(bestKey)) || 0; } catch {}
 
+  // Warm the larger frame on intent. The title plate and playable tray
+  // stay visible on slow connections or if the cabinet artwork is blocked.
+  const cabinet = new Image();
+  cabinet.onload = () => housing.classList.add('illuminated');
+  function loadCabinet() {
+    if (!cabinet.src) cabinet.src = 'assets/cabinet.webp';
+  }
+
   function play(name,volume=.47) {
     if (!sound || !game.open || document.hidden || !help.hidden) return;
     if (!samples.has(name)) samples.set(name,new Audio('assets/'+name+'.mp3'));
@@ -239,12 +247,13 @@
   }
   function open() {
     if (game.open) return;
+    loadCabinet();
     if (!soundChosen) sound = !music.paused;
     $('trialAudio').setAttribute('aria-pressed',String(sound));
     music.pause();
     game.showModal();
     if (!tray) {
-      tray = new CoinTray($('tray'));
+      tray = new CoinTray($('tray'),$('tokens'));
       tray.sheet.onload = wake;
       start();
     } else if (!over.hidden) finish();
@@ -255,7 +264,11 @@
     }
   }
   $('replay').onclick = start;
-  $('slot').onclick = $('try').onclick = $('guidePlay').onclick = open;
+  for (const button of [$('slot'),$('try'),$('guidePlay')]) {
+    button.addEventListener('pointerenter',loadCabinet,{once:true});
+    button.addEventListener('focus',loadCabinet,{once:true});
+    button.onclick = open;
+  }
   $('trialClose').onclick = $('leave').onclick = () => game.close();
   game.addEventListener('close',()=>{
     pause();

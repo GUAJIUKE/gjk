@@ -6,12 +6,11 @@
   const xOf = n => Math.round(left + n * dx);
   const yOf = n => Math.round(top + n * dy);
   class CoinTray {
-    constructor(canvas) {
+    constructor(canvas,sheet) {
       this.canvas = canvas;
       this.ctx = canvas.getContext('2d');
       this.ctx.imageSmoothingEnabled = false;
-      this.sheet = new Image();
-      this.sheet.src = 'assets/tokens.png';
+      this.sheet = sheet;
     }
     aimAt(e) {
       const r = this.canvas.getBoundingClientRect();
