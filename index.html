@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#060608">
+  <title>GJK 游戏工坊 | 吞币巷 COINMAW</title>
+  <meta name="description" content="GJK 独立游戏官网。走进《吞币巷》，在雨夜的街机厅里投下硬币，改装机台，结清九笔旧账。观看实机演示、浏览截图与开发日志。">
+  <meta property="og:title" content="GJK 游戏工坊 | 吞币巷 COINMAW">
+  <meta property="og:type" content="website">
+  <meta property="og:description" content="一款暗黑像素风的推币机肉鸽游戏。投下硬币，改装机台，结清九笔旧账。">
+  <meta property="og:url" content="https://guajiuke.github.io/gjk/">
+  <meta property="og:image" content="https://guajiuke.github.io/gjk/assets/menu.webp">
+  <link rel="icon" type="image/png" href="assets/icon.png">
+  <link rel="preload" href="assets/night.webp" as="image">
+  <link rel="stylesheet" href="site.css">
+  <script src="site.js" defer></script>
+</head>
+<body>
+  <header id="top">
+    <a class="brand" href="#top" aria-label="GJK"><img src="assets/brand.webp" width="512" height="512" alt="GJK"></a>
+    <nav aria-label="主导航" data-label="Main">
+      <a href="#game" data-en="Games" aria-current="location">游戏作品</a>
+      <a href="#log" data-en="Devlog">开发日志</a>
+      <a href="#about" data-en="About GJK">关于 GJK</a>
+    </nav>
+    <label class="lang">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.4" ry="10"/><path d="M2 12h20M4 6.3q8 3.4 16 0M4 17.7q8-3.4 16 0"/></svg>
+      <span data-en="EN">中文</span>
+      <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m2 5 6 6 6-6"/></svg>
+      <select id="language" aria-label="语言 / Language"><option value="zh-CN">中文</option><option value="en">English</option></select>
+    </label>
+  </header>
+  <main>
+    <section id="game" aria-labelledby="title">
+      <div class="scene" aria-hidden="true"><div class="rain"></div></div>
+      <div class="intro">
+        <h1 id="title"><img src="assets/logotype.webp" width="1280" height="493" alt="吞币巷 COINMAW" fetchpriority="high"></h1>
+        <p class="pitch"><span data-en="A dark pixel-art coin pusher roguelike.">一款暗黑像素风的推币机肉鸽游戏。</span><br><span data-en="Drop coins, tune your machine and settle nine debts.">投下硬币，改装机台，结清九笔旧账。</span></p>
+        <div class="actions">
+          <button class="cut primary" id="play" aria-haspopup="dialog">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M4 2.9a1.1 1.1 0 0 1 1.65-.95l15.7 9.1a1.1 1.1 0 0 1 0 1.9l-15.7 9.1A1.1 1.1 0 0 1 4 21.1Z"/></svg>
+            <span data-en="Watch gameplay">观看实机演示</span>
+          </button>
+          <button class="cut" id="shots" aria-haspopup="dialog">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="3" width="21" height="18" rx="1.1"/><circle cx="7" cy="8.7" r="1.4" fill="currentColor" stroke="none"/><path d="m2 18 5-5 3 3 5.5-6 7 7"/></svg>
+            <span data-en="Screenshots">游戏截图</span>
+          </button>
+        </div>
+      </div>
+      <audio preload="none" loop id="music" src="assets/afterhours.mp3"></audio>
+      <button id="sound" class="cut" aria-pressed="false">
+        <svg viewBox="0 0 28 22" aria-hidden="true"><path d="M2 9v4"/><path d="M7 5v12"/><path d="M12 1v20"/><path d="M17 5v12"/><path d="M22 7v8"/><path d="M27 10v2"/></svg>
+        <span>音效关</span>
+      </button>
+      <a class="down" href="#log" aria-label="下滑查看开发日志" data-label="Scroll to the devlog">
+        <svg viewBox="0 0 28 28" aria-hidden="true"><path d="m4 5 10 10L24 5M4 15l10 10 10-10"/></svg>
+      </a>
+    </section>
+    <section id="log">
+      <h2 data-en="Devlog">开发日志</h2>
+      <details>
+        <summary><b>v1.3</b><span data-en="The achievement cabinet opens">成就柜开张了</span><i></i></summary>
+        <p data-en="Five shelves, thirty badges. Your first coin, your best chain and the secrets you uncover all leave a trace. Your collection stays with you from one run to the next.">成就柜里留了五排位置，等你点亮三十枚徽章。从投下第一枚币，到打出连落、翻出机台的秘密，每一局的发现都会留在柜里。</p>
+      </details>
+      <details>
+        <summary><b>v1.2</b><span data-en="Three lights wake the dragon">三盏灯，唤醒龙推</span><i></i></summary>
+        <p data-en="Light the left, middle and right lanes. The next coin triggers a second push across the whole tray. Let the coins pile up first, then drop one at just the right moment.">让硬币分别从左、中、右三个出口落下，点亮三盏龙灯。下一枚币会让整块推板再往前推一次。先攒满一盘，还是趁现在出手？</p>
+      </details>
+      <details>
+        <summary><b>v1.1</b><span data-en="Repainting a rainy arcade">重绘雨夜里的街机厅</span><i></i></summary>
+        <p data-en="Worn red paint, brass dragons and neon reflected on wet pavement bring the alley back to the 1990s. Look closely when you aim. The square hole in the coin above the cabinet follows you.">我给机柜刷上磨损的红漆，装上铜龙，又把霓虹灯的倒影铺进雨水里。瞄准时，抬头看看机台上的方孔钱。那只眼睛也在看你。</p>
+      </details>
+    </section>
+    <section id="about">
+      <div>
+        <h2 data-en="About GJK">关于 GJK</h2>
+        <p><span data-en="I’m GJK, a solo game developer.">我是 GJK，一名独立游戏开发者。</span><br><span data-en="COINMAW is my first game.">《吞币巷》是我的第一款游戏。</span></p>
+        <a href="https://github.com/GUAJIUKE/gjk/issues" target="_blank" rel="noopener noreferrer" class="feedback" aria-label="通过 GitHub Issues 反馈与联系" data-label="Send feedback via GitHub Issues">
+          <span data-en="Get in touch">反馈与联系</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 20 4M5 4h15v15"/></svg>
+        </a>
+      </div>
+      <img src="assets/phone.webp" alt="" width="840" height="661" loading="lazy">
+    </section>
+  </main>
+  <footer>
+    <a class="brand" href="#top" aria-label="GJK"><img src="assets/brand.webp" width="512" height="512" alt="GJK"></a>
+    <small>© 2026 GJK</small>
+    <a class="up" href="#top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22V2M3 11l9-9 9 9"/></svg><span data-en="Back to top">回到顶部</span></a>
+  </footer>
+  <dialog id="viewer" aria-labelledby="mediaTitle">
+    <div class="bar"><h2 id="mediaTitle"></h2>
+      <button id="close" aria-label="关闭" data-label="Close" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M4 20 20 4"/></svg></button>
+    </div>
+    <video id="trailer" preload="none" controls playsinline hidden></video>
+    <div id="gallery" hidden>
+      <img id="frame" alt="" width="1280" height="720">
+      <div class="carousel">
+        <button id="prev" aria-label="上一张" data-label="Previous screenshot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3 6 12l9 9"/></svg></button>
+        <div aria-live="polite"><b id="counter"></b><span id="caption"></span></div>
+        <button id="next" aria-label="下一张" data-label="Next screenshot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 3 9 9-9 9"/></svg></button>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>
