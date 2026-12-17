@@ -2,7 +2,7 @@
 (() => {
   'use strict';
   const left = 9, dx = 50, top = 69, dy = 38, lip = top + dy * 8.4;
-  const brass = '#db9353', pale = '#ffdc84', dark = '#241119', mint = '#80ffcf';
+  const brass = '#db9353', pale = '#ffdc84', dark = '#241119';
   const xOf = n => Math.round(left + n * dx);
   const yOf = n => Math.round(top + n * dy);
   class CoinTray {
@@ -38,16 +38,16 @@
         this.rect(x-5,y-4,10,8,dark);
       }
     }
-    rail(aim,plates,dragon,now) {
+    rail(aim,plates) {
       const x = xOf(aim), selected = Math.floor(aim/5);
-      const accent = dragon ? mint : pale;
+      const accent = pale;
       this.rect(0,4,768,29,'#422723');
       this.rect(0,5,768,2,brass);
       this.rect(0,9,768,20,'#160e14');
       this.rect(9,18,750,2,'#6a3a29');
       for (let i=0;i<=30;i++) this.rect(xOf(i/2),10,2,i%5 ? 5 : 15,'#a16b40');
       for (let i=0;i<3;i++) {
-        const lit = selected === i || dragon;
+        const lit = selected === i;
         const bx = xOf(i*5)+2, by = yOf(plates[i])-4;
         this.rect(bx,35,246,by-35,'#5b3120');
         this.rect(bx+3,35,240,by-38,'#21151a');
@@ -66,9 +66,7 @@
       this.rect(x-24,4,48,35,dark);
       this.coin({id:3,kind:'copper'},x,20,37);
       for(let n=0;n<4;n++) this.rect(x-8+n*2,43+n*2,16-n*4,2,accent);
-      if (now && dragon) {
-        for(let i=0;i<3;i++) this.sparkle(xOf(i*5+(now/310%5)),56,4);
-      }
+
     }
     draw(state,aim,action,time,still) {
       const {ctx} = this, shot = action?.shot;
@@ -76,12 +74,11 @@
       const stage = shot?.frames[f];
       const plates = stage?.plates || [0,0,0];
       const coins = [...(stage?.coins || state.bed.coins)].sort((a,b) => a.y-b.y);
-      const dragon = shot ? shot.dragon : state.mask===7;
       const focus = shot ? shot.x : aim;
       ctx.clearRect(0,0,768,420);
       for(let i=0;i<3;i++) {
         const x=xOf(i*5);
-        const current = dragon || Math.floor(focus/5)===i;
+        const current = Math.floor(focus/5)===i;
         this.rect(x,70,250,323,current ? '#ff7f100e' : '#0002');
         this.rect(x,lip,248,30,'#050405');
         this.rect(x,lip+2,248,3,current ? pale : '#9f5936');
@@ -94,7 +91,7 @@
         this.rect(x,322,8,74,'#721b0c');
         for(let y=326;y<390;y+=13) this.rect(x,y,8,4,'#e05c16');
       }
-      this.rail(focus,plates,dragon,still ? 0 : time);
+      this.rail(focus,plates);
       for(const coin of coins) {
         if(shot && coin.id===shot.id && f<8) continue;
         const x=xOf(coin.x), y=yOf(coin.y);

@@ -106,19 +106,17 @@
       this.nextId = 121;
     }
 
-    push(aim, dragon = false) {
+    push(aim) {
       aim = inside(Number.isFinite(aim) ? aim : 7.5);
       const id = this.nextId++;
       const incoming = { x:aim, y:.02, kind:'copper', id };
       const rack = new Rack([...this.coins, incoming]);
       const frames = [], drops = [];
       const focus = laneOf(aim);
-      for (let frame = 0; frame < (dragon ? 44 : 22); frame++) {
-        const step = frame % 22;
+      for (let frame = 0; frame < 22; frame++) {
+        const step = frame;
         const t = ease(step <= 13 ? step/13 : (21-step)/8);
-        // The aimed bank has the longest stroke. The dragon sweep engages all
-        // three plates together after the first retraction.
-        const plates = [0,1,2].map(i => t * (frame >= 22 ? .88 : i === focus ? .58 : .22));
+        const plates = [0,1,2].map(i => t * (i === focus ? .58 : .22));
         if (frame % 4 === 0) rack.neighbors();
         for (let pass = 0; pass < 3; pass++) {
           for (const c of rack.coins) {

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#060608">
   <title>GJK 游戏工坊 | 吞币巷 COINMAW</title>
-  <meta name="description" content="GJK 独立游戏官网。走进《吞币巷》，在雨夜的街机厅里投下硬币，改装机台，结清九笔旧账。在线试玩街机版，查看玩法、实机演示与开发日志。">
+  <meta name="description" content="GJK 独立游戏官网。走进《吞币巷》，在雨夜的街机厅里投下硬币，结清九笔旧账。在线试玩街机版，探索九种异景、三十种硬币和三幕夜行路线。">
   <meta property="og:title" content="GJK 游戏工坊 | 吞币巷 COINMAW">
   <meta property="og:type" content="website">
   <meta property="og:description" content="一款暗黑像素风的推币机肉鸽游戏。投下硬币，改装机台，结清九笔旧账。">
@@ -13,23 +13,28 @@
   <meta property="og:image" content="https://guajiuke.github.io/gjk/assets/menu.webp">
   <link rel="icon" type="image/png" href="assets/icon.png">
   <link rel="preload" href="assets/night.webp" as="image">
-  <link rel="preload" href="assets/arcade.woff2?v=3" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="site.css?v=3">
-  <link rel="stylesheet" href="trial.css?v=4">
-  <script src="site.js?v=3" defer></script>
-  <script src="pusher.js?v=3" defer></script>
-  <script src="round.js?v=3" defer></script>
-  <script src="tray.js?v=4" defer></script>
-  <script src="trial.js?v=4" defer></script>
-  <script src="arcade.js?v=3" defer></script>
+  <link rel="preload" href="assets/arcade.woff2?v=5" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="site.css?v=5">
+  <link rel="stylesheet" href="trial.css?v=5">
+  <link rel="stylesheet" href="guide.css?v=5">
+  <script src="site.js?v=5" defer></script>
+  <script src="pusher.js?v=5" defer></script>
+  <script src="round.js?v=5" defer></script>
+  <script src="tray.js?v=5" defer></script>
+  <script src="trial.js?v=5" defer></script>
+  <script src="arcade.js?v=5" defer></script>
+  <script src="collection.js?v=5" defer></script>
+  <script src="guide.js?v=5" defer></script>
 </head>
 <body>
   <header id="top">
     <a class="brand" href="#top" aria-label="GJK"><img src="assets/brand.webp" width="512" height="512" alt="GJK"></a>
     <nav aria-label="主导航" data-label="Main">
       <a href="#game" data-en="Games" aria-current="location">游戏作品</a>
-      <a href="#log" data-en="Devlog">开发日志</a>
-      <a href="#about" data-en="About GJK">关于 GJK</a>
+      <a href="#worlds"><span data-en="Worlds">异景</span><span class="wide" data-en="">图鉴</span></a>
+      <a href="#route"><span class="wide" data-en="">三幕</span><span data-en="Route">夜行</span></a>
+      <a href="#log"><span class="wide" data-en="">开发</span><span data-en="Devlog">日志</span></a>
+      <a href="#about"><span data-en="About">关于</span><span class="wide"> GJK</span></a>
     </nav>
     <label class="lang">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.4" ry="10"/><path d="M2 12h20M4 6.3q8 3.4 16 0M4 17.7q8-3.4 16 0"/></svg>
@@ -50,7 +55,7 @@
       </div>
       <div class="intro">
         <h1 id="title"><img src="assets/logotype.webp" width="1280" height="493" alt="吞币巷 COINMAW" fetchpriority="high"></h1>
-        <p class="pitch"><span data-en="A dark pixel-art coin pusher roguelike.">一款暗黑像素风的推币机肉鸽游戏。</span><br><span data-en="Drop coins, tune your machine and settle nine debts.">投下硬币，改装机台，结清九笔旧账。</span></p>
+        <p class="pitch"><span data-en="A dark pixel-art coin pusher roguelike.">一款暗黑像素风的推币机肉鸽游戏。</span><br><span data-en="Beat nine machines. Discover nine worlds.">结清九笔旧账，解锁九种异景。</span></p>
         <div class="actions">
           <button class="cut primary" id="try" aria-haspopup="dialog">
             <svg viewBox="0 0 24 18" aria-hidden="true"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M4 1h16v2h2v4h1v9h-5v-2h-2v-2H8v2H6v2H1V7h1V3h2ZM6 4v2H4v2h2v2h2V8h2V6H8V4Zm9 3v2h2V7Zm3-3v2h2V4Z"/></svg>
@@ -84,11 +89,12 @@
     <section id="guide" aria-labelledby="guideTitle">
       <div class="primer">
         <h2 id="guideTitle" data-en="How to play">推币入门</h2>
-        <p data-en="Nine machines. Nine debts. Between machines, upgrade your pusher or trade a copper for a special coin.">九台推币机，九笔越滚越大的旧账。每过一关，都能改装机台，或把手里的铜币换成特殊币。</p>
+        <p data-en="Try 18 drops. Tap a spot on the tray to push the pile forward. Coins over the front edge score their face value. Side gutters pay nothing.">网页试玩有 18 枚币。点击币盘选落点，哪边的币快掉了，就往哪边投。从前沿落袋按面值加分，滑进侧沟不计分。</p>
+        <h3 class="advanced" data-en="Inside the full game">完整游戏里还能怎么玩？</h3>
         <dl>
-          <div><dt data-en="Aim">选落点</dt><dd data-en="Aim for a crowded edge. The plate in your lane pushes farther. Only coins that fall through the front exits score.">看哪边的币快掉了，就投哪边。那一路的推板会推得更远，币从正面落袋才得分。</dd></div>
           <div><dt data-en="Bank">攒连落</dt><dd data-en="Lock one exit to save coins. Open it with your next drop to combine payouts.">扣住一个出口攒币，等下一波快掉下来时开闸。同一拍落袋越多，倍率越高。</dd></div>
           <div><dt data-en="Light up">点龙灯</dt><dd data-en="Score through all three exits. Your next coin fires a second push across the whole tray.">左、中、右各入账一次。三灯齐亮，下一枚就能让整排推板再推一次。</dd></div>
+          <div><dt data-en="Upgrade">改机台</dt><dd data-en="After clearing a machine, pick an upgrade or a special coin. A stronger plate pushes farther. A Bell coin adds 3 to your multiplier when released from a gate.">过关后选改装件或特殊币。液压增幅器能让推板推得更远，吊钟币随闸门放出时能让倍率加 3。</dd></div>
         </dl>
       </div>
       <figure><button id="guideShot" aria-label="放大龙推实机截图" data-label="View Dragon Push screenshot" aria-haspopup="dialog">
@@ -97,8 +103,63 @@
         <figcaption><span data-en="COINMAW · Dragon Push">《吞币巷》实机 · 龙推</span><button id="guidePlay" aria-haspopup="dialog"><span data-en="Try 18 coins">试玩一局 · 18 枚币</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button></figcaption>
       </figure>
     </section>
+
+    <section id="worlds" class="feature" aria-labelledby="worldTitle">
+      <div class="featureHead">
+        <h2 id="worldTitle"><span data-en="Worlds">异景图鉴</span> <small>v1.10</small></h2>
+        <button class="film" id="watchWorlds"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" stroke="none" d="M3 1h2v1h2v1h2v1h2v2h2v4h-2v2H9v1H7v1H5v1H3z"/></svg><span data-en="Gameplay">异景实机</span></button>
+      </div>
+      <p class="lead" data-en="Clear the ninth machine once for a 40% chance of a special opening on a fresh run. Its rule, coins and music last for one machine.">首次通关后，新开局有 40% 的机会遇见异景。首台有专属规则、币面和配乐，第二台回到原路线。</p>
+      <div id="worldList" class="worldList" role="group" aria-label="选择异景" data-label="Choose a world"></div>
+      <div class="exhibit">
+        <div class="setting">
+          <img id="worldArt" width="506" height="335" loading="lazy" alt="">
+          <div class="sceneCopy"><h3 id="worldName"></h3><p id="whisper"></p></div>
+        </div>
+        <div class="desk">
+          <div id="ruleLine"><b id="ruleName"></b><span id="ruleText"></span></div>
+          <div class="soundtrack">
+            <button id="listen" aria-label="试听配乐" data-label="Play preview" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" stroke="none" d="M3 1h2v1h2v1h2v1h2v2h2v4h-2v2H9v1H7v1H5v1H3z"/></svg><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 2v12m6-12v12" stroke-width="4"/></svg></button>
+            <div><strong id="trackName"></strong><small id="credit"></small></div>
+            <output id="time">0:20</output>
+            <progress id="progress" max="20" value="0" aria-label="试听进度" data-label="Playback progress"></progress>
+            <audio preload="none" id="preview"></audio>
+          </div>
+          <div class="mintHead"><h4 data-en="Coins">异景铸币</h4><span data-en="Tap a coin for its ability">点选硬币查看能力</span></div>
+          <div id="mint" role="group" aria-label="三十种硬币" data-label="Thirty coins"></div>
+          <div class="readCoin" aria-live="polite"><b id="coinName"></b><span id="coinValue"></span><p id="coinPower"></p></div>
+        </div>
+      </div>
+      <div class="fine"><span data-en="Coin artwork changes. Values and abilities stay the same.">同一种币，在不同异景里的面值和能力相同。</span><a href="assets/music.txt" target="_blank" rel="noopener" data-en="Music credits ↗">配乐署名 ↗</a></div>
+    </section>
+    <section id="route" class="feature" aria-labelledby="routeTitle">
+      <div class="featureHead"><h2 id="routeTitle" data-en="The night route">三幕夜行</h2>
+        <button class="film" id="showMap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 5 7-3 6 3 7-3v17l-7 3-6-3-7 3zM9 2v17M15 5v17"/></svg><span data-en="Full map">完整路线</span></button>
+      </div>
+      <p class="lead" data-en="In a full run, every machine requires both a score and a paid coin count. Held coins count when released. Extra combo hits never count as coins.">每台都要凑够分数和实收枚数。闸内的币放出来才算实收，额外的连落数不算。选一幕，看看每台该怎么打。</p>
+      <div id="acts" role="group" aria-label="切换幕次" data-label="Choose act"></div>
+      <div class="routeBody">
+        <ol id="stations"></ol>
+        <figure><button id="bossPhoto" aria-haspopup="dialog"><img id="boss" width="1280" height="720" loading="lazy" alt=""><span aria-hidden="true">＋</span></button>
+        <figcaption><span id="guest"></span><button id="watchVisitors" class="film"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" stroke="none" d="M3 1h2v1h2v1h2v1h2v2h2v4h-2v2H9v1H7v1H5v1H3z"/></svg><span data-en="Visitors">窗台访客</span></button></figcaption></figure>
+      </div>
+      <details class="manual"><summary><span data-en="What counts as guardian damage?">守关者的生命值怎么算？</span><i></i></summary>
+      <p data-en="Each missing point costs 1 HP, each missing coin costs 10 HP. If you need 60 points and 4 coins, the guardian has 100 HP. Score 90 with 2 coins and you still owe 2 coins, or 20 HP.">还差 1 分，守关者就剩 1 点生命。每少收 1 枚，再加 10 点。假如还差 60 分和 4 枚，生命值就是 100。这拍收了 2 枚、拿到 90 分，分数已经够了，还得收 2 枚才能打掉最后 20 点。</p></details>
+      <details class="manual"><summary><span data-en="Where do I find visitors and clues?">怎么找到访客和票据线索？</span><i></i></summary>
+      <p data-en="Look above the coin bed. Each of the nine machines has two possible visitors. Tap the scene to get a reaction without spending a coin. On PC, press R to turn over a ticket and look for links to the three guardians.">九台机器各有两种小景。留意机顶的窗台，点一下街景就能看到回应，不花币。三台守关机还藏了线索，电脑版按 R 翻到票据背面，看看能不能对上。</p></details>
+      <details class="manual"><summary><span data-en="What happens after machine nine?">打通九台之后还能玩什么？</span><i></i></summary>
+      <p data-en="Continue in Endless mode or start fresh to look for a colored doorway. The last two alternate openings sit out the draw. Reloading a save or retrying the same run keeps the original theme.">可以继续挑战无尽模式，也可以开新局找彩色入口。最近遇到的两种异景会暂时避开。进出菜单、继续存档或重试同一局，都不会重抽异景。</p></details>
+    </section>
     <section id="log">
       <h2 data-en="Devlog">开发日志</h2>
+      <details><summary><b>v1.10</b><span data-en="Nine worlds, nine sets of coins">九种异景，九套铸币</span><i></i></summary><p data-en="Each opening gets its own track and 30 coin designs, all the way from the bag to the receipt. The familiar soundtrack and coins return at machine two.">进入异景，连币袋和结算单里的硬币也会换一副模样。每种异景都有一首配乐和 30 种币面。到了第二台，熟悉的声音和方孔钱一起回来。</p></details>
+      <details><summary><b>v1.9</b><span data-en="A new door and visitors at the window">彩色入口与窗台访客</span><i></i></summary><p data-en="After your first clear, the alley can lead to an unfamiliar first machine. Look for 18 visitors on the regular route and a new health bar over each guardian.">首次通关后，巷口可能通往一台陌生的机器。普通机台也多了 18 位访客。三位守关者有了生命条，击破后记得看看结算单。</p></details>
+      <details><summary><b>v1.8</b><span data-en="A second line on the bill">账单多了一行实收</span><i></i></summary><p data-en="A Twin counts twice for combos but only once toward the coin quota. Check the next machine’s score and coin targets before choosing a reward.">一枚双生币能算两连落，实收却只有一枚。现在每台都要同时凑够分数和硬币数。选奖励前，先看下一台缺的是哪一样。</p></details>
+      <div id="history" hidden>
+      <details><summary><b>v1.7</b><span data-en="Nine cabinets, three guardians">九副机柜，三位守关者</span><i></i></summary><p data-en="Each machine now has its own tray, plates and exits. Watch for red lights at the third, tax seals at the sixth and a racing heart at the ninth.">九台机器换上各自的推板、币床和出口。留意第三台的红灯、第六台的税印，还有第九台越来越快的心跳。</p></details>
+      <details><summary><b>v1.6</b><span data-en="Three acts on the night map">三幕夜行，路线可查</span><i></i></summary><p data-en="The Old Quarter leads to the Underground Bank and the Restricted Plant. Press M during a run or while choosing rewards to scout the next rule.">雨夜旧街、地下钱庄、禁区机房连成一条路线。对局或选奖时按 M，可以提前看下一台的机关。</p></details>
+      <details><summary><b>v1.5</b><span data-en="Five seconds of neon">开场五秒，霓虹跟拍</span><i></i></summary><p data-en="The alley opens with five seconds of drums and lights in sync. Start playing at any time or turn the flashing lights off in settings.">巷口多了一段五秒的开场鼓点，灯光跟着节拍亮起。随时可以投币开局，也能在设置里关掉闪动。</p></details>
+      <details><summary><b>v1.4</b><span data-en="Listen for the exits">闭上眼，也能分清出币口</span><i></i></summary><p data-en="The drop follows the rail in stereo. Each exit has its own position, and the second Dragon Push lands with a drum and gong.">投币声跟着滑轨走，三路落币各有方向。戴上耳机听，龙推第二下还藏着一记重鼓和锣响。</p></details>
       <details>
         <summary><b>v1.3</b><span data-en="The achievement cabinet opens">成就柜开张了</span><i></i></summary>
         <p data-en="Five shelves, thirty badges. Your first coin, your best chain and the secrets you uncover all leave a trace. Your collection stays with you from one run to the next.">成就柜里留了五排位置，等你点亮三十枚徽章。从投下第一枚币，到打出连落、翻出机台的秘密，每一局的发现都会留在柜里。</p>
@@ -111,6 +172,8 @@
         <summary><b>v1.1</b><span data-en="Repainting a rainy arcade">重绘雨夜里的街机厅</span><i></i></summary>
         <p data-en="Worn red paint, brass dragons and neon reflected on wet pavement bring the alley back to the 1990s. Look closely when you aim. The square hole in the coin above the cabinet follows you.">我给机柜刷上磨损的红漆，装上铜龙，又把霓虹灯的倒影铺进雨水里。瞄准时，抬头看看机台上的方孔钱。那只眼睛也在看你。</p>
       </details>
+      </div>
+      <button id="earlier" aria-controls="history" aria-expanded="false"></button>
     </section>
     <section id="about">
       <div>
@@ -145,47 +208,30 @@
   <dialog id="trial" aria-labelledby="trialTitle">
     <img id="tokens" src="assets/tokens.png" alt="" hidden>
     <div class="panel-top">
-      <h2 id="trialTitle" data-en="COINMAW · Arcade">吞币巷 · 街机试玩</h2>
+      <h2 id="trialTitle" data-en="COINMAW · Demo">吞币巷 · 轻松试玩</h2>
       <button id="trialAudio" aria-pressed="false" aria-label="试玩音效" data-label="Game sound">
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path d="M2 9h4l6-5v16l-6-5H2z" fill="currentColor" stroke="none"/>
           <path class="quiet" d="m16 9 6 6m0-6-6 6"/><path class="loud" d="M16 8q4 4 0 8m3-11q7 7 0 14"/>
         </svg>
       </button>
-      <button id="rules" aria-expanded="false" aria-controls="helpSheet"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9 9a3 3 0 1 1 4.5 2.6q-1.5.7-1.5 2.4m0 3v.1"/></svg><span data-en="Rules">玩法</span></button>
       <button id="trialClose" aria-label="关闭试玩" data-label="Close game"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
     </div>
     <div class="meter">
       <div><span data-en="Coins">剩余币</span><b id="bank">18</b></div>
       <div><span data-en="Score">得分</span><b id="points">0000</b></div>
-      <div><span data-en="Goal">目标</span><b id="target">580</b></div>
+      <div><span data-en="Best">最高分</span><b id="best">0000</b></div>
     </div>
     <div class="housing">
       <div class="crown" aria-hidden="true"></div>
       <button id="surface" aria-label="点击币盘选择落点投币，键盘左右键瞄准，空格投币" data-label="Tap the tray to drop a coin, or aim with arrow keys and press Space" autofocus>
         <canvas id="tray" width="768" height="420" aria-hidden="true"></canvas>
       </button>
-      <div class="gates">
-          <button class="gate" data-lane="0" aria-pressed="false"><i aria-hidden="true"></i><span>左 · 扣闸</span><small></small></button>
-          <button class="gate" data-lane="1" aria-pressed="false"><i aria-hidden="true"></i><span>中 · 扣闸</span><small></small></button>
-          <button class="gate" data-lane="2" aria-pressed="false"><i aria-hidden="true"></i><span>右 · 扣闸</span><small></small></button>
-      </div>
-      <div class="notice"><span id="tip"></span><span id="locks"></span></div>
+      <div class="denoms"><span><i></i><em data-en="Copper">铜币</em> 10</span><span><i></i><em data-en="Silver">银币</em> 30</span><span><i></i><em data-en="Gold">金币</em> 100</span></div>
+      <div class="notice"><span id="tip"></span></div>
       <div id="combo" aria-hidden="true" hidden></div>
     </div>
     <div class="sr" id="broadcast" role="status" aria-live="polite"></div>
-    <div class="sheet" id="helpSheet" hidden>
-      <div class="receipt">
-        <h3 data-en="18 coins · Reach 580">18 枚币，挑战 580 分</h3>
-        <p data-en="Tap the tray to aim and drop. Only front exits score. Avoid the side gutters.">点币盘选落点。正面落袋得分，滑进侧沟不计分。</p>
-        <div class="denoms"><span><i></i><em data-en="Copper">铜币</em> 10</span><span><i></i><em data-en="Silver">银币</em> 30</span><span><i></i><em data-en="Gold">金币</em> 100</span></div>
-        <p><b data-en="Combo">连落</b><span data-en="Pay out 3 / 5 / 8 / 12 coins in a turn for ×2 / ×3 / ×5 / ×8. Each extra exit adds 1 to the multiplier.">一投落袋 3、5、8、12 枚，分别计 2、3、5、8 倍。每多一个出口得分，倍率再加 1。</span></p>
-        <p><b data-en="Gate">扣闸</b><span data-en="Two locks per game. Tap an exit to hold up to 3 coins. Extras spill. Tap again to release on the next drop. The last drop opens it automatically.">每局可扣闸 2 次。点出口存币，最多存 3 枚，多的会漏掉。再点一次，下一投一起结算。最后一投自动开闸。</span></p>
-        <p><b data-en="Dragon">龙推</b><span data-en="Score through all three exits to light them. The next drop pushes twice, then resets the lights.">三个出口各得分一次，下一投全台连推两次，龙灯随之熄灭。</span></p>
-        <p class="keys" data-en="← → Aim · Space Drop · Q W E Gates">← → 瞄准　空格投币　Q W E 控制三道闸</p>
-        <button class="cut primary" id="returnGame" data-en="Back to game">返回机台</button>
-      </div>
-    </div>
     <div class="sheet" id="roundOver" hidden>
       <div class="receipt result">
         <h3 id="resultHead"></h3>

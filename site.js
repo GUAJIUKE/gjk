@@ -10,6 +10,14 @@ let index = 0;
 let english = false;
 let soundWanted = false;
 const slides = [
+  ['streetview','旧街入口 · 实收和得分，两项都要达标。','Old Street · Meet both the coin quota and the score target.'],
+  ['route','三幕九台 · 按 M 查看路线和下一台的机关。','Three acts · Press M on PC to scout the route.'],
+  ['watch','巡夜人 · 红灯照到的出口面值减半。','Night Watch · The red exit halves face values.'],
+  ['tax','收税员 · 第六道税印亮起前，先预定开闸。','Tax Collector · Arm the gate before the sixth seal lights up.'],
+  ['core','机器之心 · 每四拍换一次状态。','Machine Heart · A new state every four turns.'],
+  ['forest','白鹿深林 · 这一次，换个出口。','The White Stag · Choose a different exit this time.'],
+  ['city','量子天街 · 跟上向右移动的亮灯。','Quantum Street · Follow the light to the right.'],
+  ['clock','黄铜时计 · 把存币留给第三拍。','Clockwork Hall · Save a payout for the third turn.'],
   ['dragon','三盏龙灯齐亮，一次龙推，八枚连落。','All three lights are on. One Dragon Push, eight coins in a row.'],
   ['rewards','结清账单，选一件改装带去下一台。','Settle the bill and pick an upgrade for the next machine.'],
   ['ticket','夜间兑换单上写着「系红绳那枚，不许投。」','The night slip reads, “Never play the coin tied with red string.”'],
@@ -51,7 +59,7 @@ function markSection() {
   const logTop = $('log').getBoundingClientRect().top;
   const current = atBottom && location.hash === '#log' && logTop >= -3 ? '#log'
     : atBottom || $('about').getBoundingClientRect().top <= line ? '#about'
-    : logTop <= line ? '#log' : '#game';
+    : logTop <= line ? '#log' : $('route').getBoundingClientRect().top <= line ? '#route' : $('worlds').getBoundingClientRect().top <= line ? '#worlds' : '#game';
   links.forEach(a => {
     if (a.hash === current && !a.hasAttribute('aria-current')) a.setAttribute('aria-current','location');
     if (a.hash !== current && a.hasAttribute('aria-current')) a.removeAttribute('aria-current');
@@ -71,6 +79,7 @@ function resumeMusic() {
   music.play().catch(() => { soundWanted = false; updateSound(); });
 }
 $('sound').onclick = () => {
+  $('preview').pause();
   soundWanted = music.paused;
   if (soundWanted) resumeMusic();
   else music.pause();
@@ -82,21 +91,26 @@ function showSlide(n) {
   frame.src = 'assets/' + slide[0] + '.webp';
   $('counter').textContent = String(index + 1).padStart(2,'0') + ' / ' + String(slides.length).padStart(2,'0');
 }
-function openViewer(video) {
+function openViewer(video, item='coinmaw') {
   trailer.hidden = !video;
   gallery.hidden = video;
   $('mediaTitle').textContent = video ? (english ? 'COINMAW · Gameplay' : '吞币巷 · 实机演示') : (english ? 'COINMAW · Screenshots' : '吞币巷 · 游戏截图');
   if (video) {
+    $('preview').pause();
     music.pause();
-    trailer.poster = 'assets/dragon.webp';
-    if (!trailer.hasAttribute('src')) trailer.src = 'assets/coinmaw.mp4';
+    const visitors = item==='visitors';
+    $('mediaTitle').textContent = visitors ? (english ? 'COINMAW · Window visitors' : '吞币巷 · 窗台访客') : (english ? 'COINMAW · Alternate openings' : '吞币巷 · 异景实机');
+    trailer.poster = visitors ? 'assets/streetview.webp' : 'assets/forest.webp';
+    const src = 'assets/'+item+'.mp4?v=5';
+    if (trailer.getAttribute('src')!==src) trailer.src=src;
     trailer.currentTime = 0;
-  } else showSlide(0);
+  } else showSlide(Math.max(0,slides.findIndex(s=>s[0]===item)));
   viewer.showModal();
   if (video) trailer.play().catch(() => {});
 }
 $('play').onclick = () => openViewer(true);
-$('shots').onclick = $('guideShot').onclick = () => openViewer(false);
+$('shots').onclick = () => openViewer(false);
+$('guideShot').onclick = () => openViewer(false,'dragon');
 $('close').onclick = () => viewer.close();
 viewer.addEventListener('close', () => {
   if (!trailer.hidden) { trailer.pause(); resumeMusic(); }
